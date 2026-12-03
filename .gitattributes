@@ -1,7 +1,8 @@
-# Check out the campaign code and the replication scripts with LF line endings on every platform, so that
-# the files are byte-identical on Windows, Linux and macOS. replication/verify_hashes.py explains how the
-# code hash recorded in the runs relates to these files.
-campaign/**/*.py    text eol=lf
+# The campaign code is identified by the SHA-256 of its bytes, recorded in every run (campaign/README.md).
+# Check out campaign/ exactly as committed, with no line-ending conversion on any platform, so that a
+# clone reproduces those bytes and the recorded hash (replication/verify_hashes.py).
+campaign/** -text
+# Scripts with LF line endings on every platform.
 replication/**/*.py text eol=lf
 replication/**/*.sh text eol=lf
 evaluation_v2/**/*.sh text eol=lf
