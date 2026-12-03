@@ -1,0 +1,50 @@
+# Vehicle part labelling for the MATSENSE_PARTS mode (make_parts_mode.py).
+#
+# CARLA gives a vehicle ONE semantic tag, so paint, glass and tyres cannot be told
+# apart from the tag. Here they are assigned from geometry, in the frame of each
+# vehicle's bounding box (recorded per frame by acquire_sequence.py). The rules are
+# APPROXIMATE and not yet validated against image segmentation of the simulated
+# frames; the thresholds below are the whole definition and are versioned with it.
+#
+# Coefficients: subclass beta from the paper (Fig. 11, Appendix B), two decimals as
+# printed there. They share the scale of the frozen profile (building = 1.00); the
+# profile file itself is NOT modified and still supplies every other class.
+
+beta_parts:          # nominal only; no rain ratios are published per subclass
+  car_paint: 0.69
+  car_glass: 0.90
+  car_tyre: 0.65
+source: "JSS2026_MatSense, Fig. 11 (eight measured subclasses), rounded to 0.01"
+
+vehicles:
+  carla_tags: [14, 15, 16]     # car, truck, bus; two-wheelers keep the aggregated factor
+  min_extent_x_m: 1.5          # skip tiny boxes (two-wheelers mis-tagged, props)
+
+rules:                          # h = height above the box bottom, H = box height (2*extent_z)
+  tyre:
+    # v2: when the actor record carries CARLA's wheels (acquire_parts_check.py), a return is
+    # tyre if it lies in a wheel cylinder; the box rule below is only the fallback.
+    wheel_r_margin_m: 0.05
+    wheel_half_width_m: 0.25
+    max_h_m: 0.65               # fallback: below the top of a ~0.65 m wheel
+    axle_band_from_end_m: [0.45, 1.30]   # fallback: |x_local| in [ext_x-1.30, ext_x-0.45]
+    outer_band_m: 0.45          # fallback: |y_local| > ext_y-0.45
+  glass:
+    carla_tags: [14]            # v2: cars only; truck and bus bodies above the belt line are paint
+    # v3: 0.62 -> 0.70. Against SAM 3 masks of CARLA frames (evaluation_v2/sam3): chosen on 30 frames
+    # (P 0.70 / R 0.68), confirmed on 30 disjoint frames (P 0.72 / R 0.78; 0.62 gave P 0.56 / R 0.87).
+    min_h_frac: 0.70            # above the belt line
+    max_h_frac: 0.95            # below the roof skin (roof stays paint)
+    # v2: hood, roof and trunk seen from the 2.4 m mount sit above the belt line too; a return
+    # whose local surface is near horizontal (|n_z| > max_abs_nz) is paint. A raked windscreen
+    # has |n_z| ~ 0.85-0.9 and stays glass. Normal: PCA of the vehicle's returns within
+    # normal_radius_m; with fewer than normal_min_points, or collinear neighbours (a single scan
+    # line, l2 < normal_min_planarity * l1), the normal is unknown and the height rule decides.
+    max_abs_nz: 0.95
+    normal_radius_m: 0.35
+    normal_min_points: 6
+    normal_min_planarity: 0.05
+  paint: "every other point of the vehicle"
+
+check:
+  inside_box_margin_m: 0.25     # a labelled point must fall inside its box +- margin

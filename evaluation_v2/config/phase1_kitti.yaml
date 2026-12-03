@@ -1,0 +1,57 @@
+# Phase 1, detector variant: same scene as phase1.yaml, with a LiDAR shaped like KITTI's HDL-64E so that
+# a KITTI-trained detector (SFA3D) sees the point density it was trained on. Only the lidar block and
+# the frame rate differ from phase1.yaml. Not the paper's agent LiDAR.
+
+carla:
+  host: 127.0.0.1
+  port: 2000
+  timeout_s: 30.0
+  fps: 10              # one full 10 Hz turn per tick, as KITTI
+  warmup_ticks: 5
+
+scene:
+  town: Town03         # opened by hand in the editor; never loaded from Python
+  ego_blueprint: vehicle.lincoln.mkz_2020
+  poses:
+    source: road       # "road": prescribed path along the lane; "file": JSON poses (ids kept)
+    spawn_index: 1
+    step_m: 2.0
+    n_frames: 150
+    z_offset: 0.0
+    # path: poses.json  # with source: file
+  static_vehicles:     # parked, physics off, so that the vehicle class is represented
+    count: 25
+    seed: 7
+    min_distance_m: 4.0
+    max_distance_m: 60.0
+
+lidar:
+  # KITTI-like: HDL-64E, 64 channels, +2..-24.8 deg, ~1.3 M points/s at 10 Hz, 120 m, mounted at 1.73 m.
+  # CARLA's random dropoff is switched off (KITTI keeps almost every return); with the defaults
+  # (0.45 general rate) the cloud is about half as dense. Both LiDARs get these attributes.
+  mount_xyz: [0.0, 0.0, 1.73]
+  attributes:
+    channels: 64
+    range: 120
+    points_per_second: 1300000
+    rotation_frequency: 10
+    upper_fov: 2.0
+    lower_fov: -24.8
+    atmosphere_attenuation_rate: 0.004
+    dropoff_general_rate: 0.0
+    dropoff_intensity_limit: 1.0
+    dropoff_zero_intensity: 0.0
+    noise_stddev: 0.0
+
+modes:
+  profile: ../../campaign/config/profile_realbag_empirical_v4.json
+  condition: nominal   # phase 1 starts nominal, intensity-only
+  tolerance_deg: 0.40  # semantic association, as in the paper
+  range_bin_m: 5.0     # shuffle bins
+  shuffle_seed: 0
+  optional_shuffled_level: true
+
+measure:
+  reference_class: building
+  range_bins_m: [0, 10, 20, 40, 60, 85]
+  band_m: [20, 60]     # the band the profile was estimated in

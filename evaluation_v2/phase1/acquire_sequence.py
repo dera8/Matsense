@@ -150,9 +150,16 @@ def main() -> int:
             return carla.Transform(carla.Location(x=p["x"], y=p["y"], z=p["z"]),
                                    carla.Rotation(roll=p["roll"], pitch=p["pitch"], yaw=p["yaw"]))
 
-        ego = world.spawn_actor(bpl.find(cfg["scene"]["ego_blueprint"]), tr_of(poses[0]))
-        ego.set_simulate_physics(False)
+        # Road waypoints sit on the asphalt (z = road surface), so spawning the ego
+        # there is rejected as a collision. Spawn it lifted, switch physics off,
+        # then move it onto the exact pose: the poses (and the LiDAR height above
+        # the road) are unchanged.
+        spawn_lift_m = 0.5
+        lifted = dict(poses[0], z=poses[0]["z"] + spawn_lift_m)
+        ego = world.spawn_actor(bpl.find(cfg["scene"]["ego_blueprint"]), tr_of(lifted))
         actors.append(ego)
+        ego.set_simulate_physics(False)
+        ego.set_transform(tr_of(poses[0]))
 
         # static vehicles, so that the vehicle class is represented; no autopilot
         sv = cfg["scene"].get("static_vehicles", {})
