@@ -30,9 +30,12 @@ This repository holds **the tool**: the Streamlit dashboard, the CARLA/pygame
 runtime viewer, the material-aware LiDAR response, the dataset recorder, and a
 small demo dataset so the analyzer works without CARLA.
 
-It deliberately does **not** hold the experiment campaigns, their outputs, the
-analysis scripts or the figures. Those are distributed as a replication package,
-so a checkout stays small and there is one obvious thing to run.
+It also holds the code of the paper's experiments (`campaign/` for the
+closed-loop campaigns, `evaluation_v2/` for the detector and emergency-braking
+studies) and, in `replication/`, the replication package: the result tables of
+each experiment and the scripts that check them. The run records and the raw
+sensor data are not in Git; `replication/README.md` says where they are and how
+to regenerate them.
 
 ## What is calibrated, and what is not
 
@@ -117,6 +120,8 @@ response against CARLA's own intensity per material class and per condition.
 matsense_streamlit_app
 |-- .streamlit/config.toml
 |-- campaign/             the closed-loop campaigns of the paper (E3, E4, E5, E7)
+|-- evaluation_v2/        detector and emergency-braking studies (E8)
+|-- replication/          replication package: result tables and checks
 |-- bundled_toolkit/
 |   |-- configs/          calibrated profiles and material overrides
 |   |-- scripts/          CARLA runtime: viewer, recorder, response model, campaign runner
@@ -219,13 +224,14 @@ package in `campaign/` (code SHA-256 `1965ab80…`, profile SHA-256 `e3f9708d…
 both recorded in every run and reproducible from the files in the folder). It
 implements the same operator as the bundled runtime; see `campaign/README.md`.
 
-## Not in this repository
+## Replication package
 
-The paper's calibration pipeline (from the recordings to the profile) and the
-figure generators. They are part of the replication package rather than of the
-tool. The closed-loop campaigns, their scenario definitions and their analysis
-are in `campaign/`; the Experiment page also includes its own generic campaign
-runner.
+`replication/README.md` maps each experiment of the paper (E1-E8) to its code,
+its configuration, its analysis and its stored results, and explains how to
+check the results without a simulator. The paper's calibration pipeline (from
+the recordings to the profile), the E6 detector comparison and the figure
+generators are not yet included. The Experiment page of the dashboard also
+includes its own generic campaign runner.
 
 ## Citation
 

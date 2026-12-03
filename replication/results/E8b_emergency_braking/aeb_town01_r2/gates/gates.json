@@ -1,0 +1,192 @@
+{
+ "gate1": {
+  "instance": "town01_p53_S0_v30",
+  "frames": 97,
+  "identical": true,
+  "diffs": []
+ },
+ "gate2": [
+  {
+   "instance": "town01_p53_S0_v30",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S0_v30",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S0_v50",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S0_v50",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_model3",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_model3",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_prius",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_prius",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_cooper_s",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 67,
+   "offline_trigger": 67,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_cooper_s",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 67,
+   "offline_trigger": 67,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_patrol",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v30_patrol",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_model3",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_model3",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 34,
+   "offline_trigger": 34,
+   "closed_loop_collision": true,
+   "offline_collision": true,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_prius",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_prius",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 34,
+   "offline_trigger": 34,
+   "closed_loop_collision": true,
+   "offline_collision": true,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_cooper_s",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 34,
+   "offline_trigger": 34,
+   "closed_loop_collision": true,
+   "offline_collision": true,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_cooper_s",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 34,
+   "offline_trigger": 34,
+   "closed_loop_collision": true,
+   "offline_collision": true,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_patrol",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town01_p53_S1_v50_patrol",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 36,
+   "offline_trigger": 36,
+   "closed_loop_collision": true,
+   "offline_collision": true,
+   "match": true
+  }
+ ],
+ "gate2_pass": true,
+ "gate1_pass": true
+}

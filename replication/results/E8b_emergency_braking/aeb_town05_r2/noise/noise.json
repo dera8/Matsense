@@ -1,0 +1,185 @@
+{
+ "summary": {
+  "instances": 10,
+  "frames": 880,
+  "frames_differ": 93,
+  "outcome_keys": 90,
+  "trigger_changed": 0,
+  "collision_changed": 0
+ },
+ "rows": [
+  {
+   "instance": "town05_p63_S0_v30",
+   "frames": 97,
+   "frames_differ": [
+    "0023.npz",
+    "0052.npz",
+    "0072.npz",
+    "0087.npz",
+    "0092.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p63_S2_v30_patrol",
+   "frames": 79,
+   "frames_differ": [
+    "0006.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p120_S0_v30",
+   "frames": 97,
+   "frames_differ": [
+    "0029.npz",
+    "0036.npz",
+    "0040.npz",
+    "0044.npz",
+    "0048.npz",
+    "0051.npz",
+    "0067.npz",
+    "0068.npz",
+    "0073.npz",
+    "0076.npz",
+    "0078.npz",
+    "0079.npz",
+    "0089.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p120_S2_v30_patrol",
+   "frames": 79,
+   "frames_differ": [
+    "0077.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p182_S0_v30",
+   "frames": 97,
+   "frames_differ": [
+    "0005.npz",
+    "0020.npz",
+    "0032.npz",
+    "0038.npz",
+    "0042.npz",
+    "0046.npz",
+    "0047.npz",
+    "0053.npz",
+    "0059.npz",
+    "0072.npz",
+    "0084.npz",
+    "0087.npz",
+    "0090.npz",
+    "0093.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p182_S2_v30_patrol",
+   "frames": 79,
+   "frames_differ": [
+    "0004.npz",
+    "0024.npz",
+    "0050.npz",
+    "0059.npz",
+    "0070.npz",
+    "0074.npz",
+    "0078.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p243_S0_v30",
+   "frames": 97,
+   "frames_differ": [
+    "0009.npz",
+    "0019.npz",
+    "0028.npz",
+    "0038.npz",
+    "0041.npz",
+    "0047.npz",
+    "0065.npz",
+    "0066.npz",
+    "0072.npz",
+    "0075.npz",
+    "0081.npz",
+    "0087.npz",
+    "0090.npz",
+    "0096.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p243_S2_v30_patrol",
+   "frames": 79,
+   "frames_differ": [
+    "0014.npz",
+    "0057.npz",
+    "0062.npz",
+    "0068.npz",
+    "0069.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p300_S0_v30",
+   "frames": 97,
+   "frames_differ": [
+    "0006.npz",
+    "0008.npz",
+    "0018.npz",
+    "0019.npz",
+    "0026.npz",
+    "0028.npz",
+    "0029.npz",
+    "0035.npz",
+    "0036.npz",
+    "0040.npz",
+    "0043.npz",
+    "0044.npz",
+    "0046.npz",
+    "0050.npz",
+    "0054.npz",
+    "0056.npz",
+    "0060.npz",
+    "0062.npz",
+    "0063.npz",
+    "0068.npz",
+    "0071.npz",
+    "0075.npz",
+    "0081.npz",
+    "0083.npz",
+    "0088.npz",
+    "0089.npz",
+    "0090.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  },
+  {
+   "instance": "town05_p300_S2_v30_patrol",
+   "frames": 79,
+   "frames_differ": [
+    "0001.npz",
+    "0002.npz",
+    "0010.npz",
+    "0011.npz",
+    "0071.npz",
+    "0073.npz"
+   ],
+   "outcomes_changed": {},
+   "n_keys": 9
+  }
+ ]
+}

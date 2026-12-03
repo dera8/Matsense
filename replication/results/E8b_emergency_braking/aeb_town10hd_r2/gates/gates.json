@@ -1,0 +1,201 @@
+{
+ "gate1": {
+  "instance": "town10hd_p33_S0_v30",
+  "frames": 97,
+  "identical": false,
+  "diffs": [
+   "0023.npz:xyz",
+   "0023.npz:intensity",
+   "0023.npz:tag",
+   "0023.npz:matched",
+   "0071.npz:xyz",
+   "0071.npz:intensity",
+   "0071.npz:tag",
+   "0071.npz:matched"
+  ]
+ },
+ "gate2": [
+  {
+   "instance": "town10hd_p33_S0_v30",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S0_v30",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S0_v50",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S0_v50",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": null,
+   "offline_trigger": null,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_model3",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_model3",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_prius",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_prius",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_cooper_s",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 67,
+   "offline_trigger": 67,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_cooper_s",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 67,
+   "offline_trigger": 67,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_patrol",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v30_patrol",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 66,
+   "offline_trigger": 66,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_model3",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_model3",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_prius",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_prius",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_cooper_s",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_cooper_s",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_patrol",
+   "mode": "MATSENSE",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  },
+  {
+   "instance": "town10hd_p33_S1_v50_patrol",
+   "mode": "UNIFORM",
+   "closed_loop_trigger": 32,
+   "offline_trigger": 32,
+   "closed_loop_collision": false,
+   "offline_collision": false,
+   "match": true
+  }
+ ],
+ "gate2_pass": true,
+ "gate1_pass": false
+}
