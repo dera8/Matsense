@@ -7,12 +7,12 @@
 
 Code. Every run records code_sha256 (campaign/matsense_campaign/__init__.py): the SHA-256 over the name
 and bytes of every campaign/*.py and campaign/matsense_campaign/*.py, sorted by path. The value recorded
-in the paper's runs is 1965ab80...; it was computed on the machine that ran the campaigns, where one file
-(matsense_campaign/scenarios.py) had CRLF line endings and the others LF. Git stores every file with LF,
-so a checkout cannot reproduce those exact bytes. This script therefore compares the hash of the files
-with every CRLF turned into LF, which is 3a338cbc... both for this repository and for the folder the
-campaigns ran from (checked when this script was written). Identical content gives an identical
-normalised hash, on any platform and with any Git line-ending setting.
+in the paper's runs is 1965ab80.... The files are committed with the bytes that were hashed (one of
+them, matsense_campaign/scenarios.py, with CRLF line endings), and .gitattributes turns off line-ending
+conversion for campaign/, so a fresh clone reproduces that value exactly. A checkout made before that
+rule, or with a tool that converts line endings, can differ only in line endings; the script then also
+compares the hash computed with every CRLF turned into LF (3a338cbc..., the same for this repository and
+for the folder the campaigns ran from) and says which of the two matched.
 
 Profile. The SHA-256 of the canonical JSON (sorted keys, no spaces) of the profile file, as
 campaign/matsense_campaign/profile.py computes it.
@@ -35,12 +35,13 @@ EXPECTED_CODE_LF = "3a338cbc42009f7564f08c1781981bac8365aefd103c7eae0493c0cd2a1c
 EXPECTED_PROFILE = "e3f9708d9949f889199f69b32932a7aa51e04a16fdf07b7ac53732f594a3d48d"
 
 
-def code_hash_lf(root: Path) -> str:
+def code_hash(root: Path, lf: bool) -> str:
     files = sorted(list((root / "matsense_campaign").glob("*.py")) + list(root.glob("*.py")))
     h = hashlib.sha256()
     for f in files:
+        b = f.read_bytes()
         h.update(f.name.encode())
-        h.update(f.read_bytes().replace(b"\r\n", b"\n"))
+        h.update(b.replace(b"\r\n", b"\n") if lf else b)
     return h.hexdigest()
 
 
@@ -54,10 +55,15 @@ def main() -> int:
     ap.add_argument("--runs", type=Path, help="a campaign output folder holding runs/<id>/summary.json")
     a = ap.parse_args()
 
-    c = code_hash_lf(CAMPAIGN)
+    raw, lf = code_hash(CAMPAIGN, False), code_hash(CAMPAIGN, True)
     p = profile_hash(PROFILE)
-    ok = c == EXPECTED_CODE_LF and p == EXPECTED_PROFILE
-    print(f"code     {'OK  ' if c == EXPECTED_CODE_LF else 'FAIL'} {c}  (LF-normalised; runs record {RECORDED_CODE[:8]}...)")
+    if raw == RECORDED_CODE:
+        print(f"code     OK   {raw}  (the value recorded in the runs)")
+    elif lf == EXPECTED_CODE_LF:
+        print(f"code     OK   {lf}  (same content; this checkout differs from the runs in line endings only)")
+    else:
+        print(f"code     FAIL {raw}, expected {RECORDED_CODE}")
+    ok = (raw == RECORDED_CODE or lf == EXPECTED_CODE_LF) and p == EXPECTED_PROFILE
     print(f"profile  {'OK  ' if p == EXPECTED_PROFILE else 'FAIL'} {p}")
 
     if a.runs:

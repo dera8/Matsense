@@ -30,8 +30,8 @@ Two scripts check the package and need only Python (3.10 or later) with numpy, p
 
    Every closed-loop run records the SHA-256 of the campaign code and of the sensing profile it applied.
    The script recomputes both from this checkout and, with `--runs`, checks the value written in every
-   run summary of a campaign. All 1 350 runs of E3, E4, E5 and E7 record the same two values. The
-   script's docstring explains why the code hash is compared after normalising line endings.
+   run summary of a campaign. All 1 350 runs of E3, E4, E5 and E7 record the same two values, and a
+   fresh clone of this repository reproduces both (`.gitattributes` keeps `campaign/` byte for byte).
 
 2. **The run records reproduce every stored table.**
 
